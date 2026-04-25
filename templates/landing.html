@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+
+{% block title %}AI Skill Analyzer - Decode Your Potential{% endblock %}
+
+{% block content %}
+<style>
+    /* ============ HERO SECTION ============ */
+    .hero {
+        padding: 4rem 1rem;
+        text-align: center;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #FFFFFF 0%, #F0F5FF 100%);
+        border-radius: 0 0 40px 40px;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: rgba(0, 102, 255, 0.04);
+        border-radius: 50%;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        background: rgba(0, 102, 255, 0.03);
+        border-radius: 50%;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .badge-label {
+        display: inline-block;
+        background: var(--accent-light);
+        color: var(--primary-accent);
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid rgba(0, 102, 255, 0.15);
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin: 1rem 0;
+        line-height: 1.2;
+        color: var(--text-primary);
+    }
+
+    .hero-title span {
+        color: var(--primary-accent);
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 1.5rem auto 2.5rem;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* ============ FEATURES ============ */
+    .feature-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        height: 100%;
+        box-shadow: var(--shadow);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(0, 102, 255, 0.2);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--primary-accent);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+    }
+
+    .feature-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    /* ============ MISSION ============ */
+    .mission-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .mission-item {
+        display: flex;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        background: var(--card-bg);
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+    }
+
+    .mission-item:hover {
+        border-color: rgba(0, 102, 255, 0.2);
+        transform: translateX(10px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .mission-icon {
+        color: var(--primary-accent);
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    /* ============ ANALYZE FORM CARD ============ */
+    .analyze-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 40px rgba(0, 102, 255, 0.06);
+        border-radius: 24px;
+        transition: all 0.3s ease;
+    }
+
+    .analyze-card:hover {
+        box-shadow: 0 20px 60px rgba(0, 102, 255, 0.1);
+        border-color: rgba(0, 102, 255, 0.12);
+    }
+
+    .analyze-card .card-body {
+        padding: 3rem 2.5rem;
+    }
+
+    /* Better form styling */
+    .analyze-card .form-label {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .analyze-card .form-select,
+    .analyze-card .form-control {
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        padding: 0.95rem 1.2rem;
+        font-size: 0.95rem;
+        background: #FAFBFC;
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .analyze-card .form-select:focus,
+    .analyze-card .form-control:focus {
+        border-color: var(--primary-accent);
+        background: #FFFFFF;
+        box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.08);
+        outline: none;
+    }
+
+    .analyze-card .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .analyze-card .form-group:last-of-type {
+        margin-bottom: 2.5rem;
+    }
+
+    .analyze-card .form-control::placeholder {
+        color: var(--text-tertiary);
+    }
+
+    .form-hint {
+        display: block;
+        color: var(--text-tertiary);
+        font-size: 0.85rem;
+        margin-top: 0.6rem;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .analyze-card .card-body {
+            padding: 2rem;
+        }
+    }
+
+    /* ============ DARK MODE OVERRIDES ============ */
+    [data-theme="dark"] .hero {
+        background: var(--hero-bg, linear-gradient(135deg, #0F1419 0%, #1A2A3A 100%));
+    }
+
+    [data-theme="dark"] .hero::before {
+        background: rgba(74, 159, 255, 0.06);
+    }
+
+    [data-theme="dark"] .hero::after {
+        background: rgba(74, 159, 255, 0.04);
+    }
+
+    [data-theme="dark"] .badge-label {
+        background: rgba(74, 159, 255, 0.12);
+        color: #4A9FFF;
+        border-color: rgba(74, 159, 255, 0.25);
+    }
+
+    [data-theme="dark"] .hero-title {
+        color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .hero-title span {
+        color: #4A9FFF;
+    }
+
+    [data-theme="dark"] .hero-subtitle {
+        color: #B8C5D6;
+    }
+
+    [data-theme="dark"] .analyze-card {
+        background: #1A2332;
+        border-color: #2A3A4E;
+    }
+
+    [data-theme="dark"] .analyze-card .form-label {
+        color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .analyze-card .form-select,
+    [data-theme="dark"] .analyze-card .form-control {
+        background: #0F1419;
+        border-color: #2A3A4E;
+        color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .analyze-card .form-select:focus,
+    [data-theme="dark"] .analyze-card .form-control:focus {
+        background: #1A2332;
+        border-color: #4A9FFF;
+        box-shadow: 0 0 0 4px rgba(74, 159, 255, 0.15);
+    }
+
+    [data-theme="dark"] .analyze-card .form-control::placeholder {
+        color: #8A9AB0;
+    }
+</style>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content container" style="width: 100%; display: flex; justify-content: center;">
+            {% if 'user_id' in session %}
+                <!-- Logged In: Show only analyzer -->
+                <div style="width: 100%; max-width: 920px; padding: 0 1.5rem;">
+                    <!-- Analyzer Header -->
+                    <div style="text-align: center; margin-bottom: 3.5rem;">
+                        <div class="section-label" style="display: inline-block; margin-bottom: 1.2rem; background: rgba(0, 102, 255, 0.08); padding: 0.5rem 1.2rem; border-radius: 50px; border: 1px solid rgba(0, 102, 255, 0.12);">
+                            <i class="fas fa-sparkles"></i> Skill Analysis
+                        </div>
+                        <h1 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--text-primary); letter-spacing: -0.5px;">Core Analyzer</h1>
+                        <p style="font-size: 1.05rem; color: var(--text-secondary); max-width: 750px; margin: 0 auto 0; line-height: 1.7; font-weight: 500;">
+                            Analyze your technical skills against industry job roles and identify exactly what you need to learn to reach your career goals.
+                        </p>
+                    </div>
+
+                    <!-- Analyzer Form Card -->
+                    <div class="card analyze-card fade-in-up" style="margin: 0 auto;">
+                        <div class="card-body">
+                            <form action="/analyze" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                
+                                <div class="form-group mb-5">
+                                    <label class="form-label">
+                                        <i class="fas fa-briefcase" style="color: var(--primary-accent);"></i>
+                                        Target Job Role
+                                    </label>
+                                    <select name="job_role" class="form-select" required>
+                                        <option value="" disabled selected>Select a job role</option>
+                                        {% for role in job_roles %}
+                                            <option value="{{ role }}">{{ role }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <span class="form-hint">Choose the role you're targeting for skill analysis</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-code" style="color: var(--primary-accent);"></i>
+                                        Your Technical Skills
+                                    </label>
+                                    <textarea name="user_skills" class="form-control" rows="5" placeholder="e.g. Python, SQL, React, Docker, AWS, Git, JavaScript..." required></textarea>
+                                    <span class="form-hint">List all your technical skills. Separate each skill with a comma.</span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 py-3" style="font-size: 0.95rem; font-weight: 700; letter-spacing: -0.2px; margin-top: 1rem; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 102, 255, 0.2); transition: all 0.3s ease;">
+                                    <i class="fas fa-zap me-2"></i> RUN INSTANT ANALYSIS
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Not Logged In: Show home page hero -->
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <div class="badge-label pulse">
+                            <i class="fas fa-sparkles"></i> The Intelligence Layer
+                        </div>
+                        <h1 class="hero-title">
+                            Analyze Your Skills for
+                            <span style="display: block;">Modern Job Roles</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Map your skills against industry benchmarks. Get an instant score and bridge your gaps with curated learning paths.
+                        </p>
+                        <div class="hero-buttons justify-content-center mt-4">
+                            <a href="/login" class="btn btn-primary btn-lg px-5 py-3">
+                                <i class="fas fa-chart-line me-2"></i> Get Started
+                            </a>
+                            <a href="/about" class="btn btn-outline-primary btn-lg px-5 py-3">
+                                <i class="fas fa-info-circle me-2"></i> About
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if 'user_id' not in session %}
+
+    <!-- KEY FEATURES SECTION -->
+    <div class="container mb-5" id="features" style="margin-top: 4rem;">
+        <div class="text-center mb-5">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">Core Functionality</h2>
+            <p style="color: var(--text-secondary);">Direct analysis of your technical profile against market data</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">Skill Gap Analysis</h3>
+                    <p class="feature-description">
+                        Instantly identify exactly which technical skills you are missing for roles like Data Scientist, DevOps, or Full Stack Developer.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3 class="feature-title">Compatibility Scoring</h3>
+                    <p class="feature-description">
+                        Get a detailed percentage match for your target role based on verified industry skill requirements and salary benchmarks.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="feature-title">Curated Learning</h3>
+                    <p class="feature-description">
+                        Receive direct links to the best free and paid courses (W3Schools, Coursera, YouTube) to bridge your specific skill gaps.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISSION SECTION -->
+    <div class="container py-5" id="mission">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="section-label">Our Approach</div>
+                <h2 class="section-title" style="text-align: left;">Mission & Methodology</h2>
+                <p style="color: var(--text-secondary);" class="mb-4">We democratize high-level career intelligence, providing every professional with the analytical tools for growth.</p>
+                
+                <div class="mission-list">
+                    <div class="mission-item">
+                        <div class="mission-icon"><i class="fas fa-list-check"></i></div>
+                        <div>
+                            <h5 style="color: var(--text-primary);">Role Matching</h5>
+                            <p style="color: var(--text-secondary);" class="m-0">We compare your input against 50+ meticulously mapped job roles.</p>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon"><i class="fas fa-gauge-high"></i></div>
+                        <div>
+                            <h5 style="color: var(--text-primary);">Instant Scoring</h5>
+                            <p style="color: var(--text-secondary);" class="m-0">Our engine calculates a precise compatibility percentage for your target role.</p>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon"><i class="fas fa-link"></i></div>
+                        <div>
+                            <h5 style="color: var(--text-primary);">Resource Linking</h5>
+                            <p style="color: var(--text-secondary);" class="m-0">Direct access to top-tier courses to help you achieve 100% readiness.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div style="background: var(--primary-accent); border-radius: 20px; padding: 4rem; text-align: center; color: white; position: relative; overflow: hidden;">
+                    <div style="position: absolute; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; top: -50px; right: -50px;"></div>
+                    <div style="position: absolute; width: 150px; height: 150px; background: rgba(255,255,255,0.06); border-radius: 50%; bottom: -30px; left: -30px;"></div>
+                    <i class="fas fa-lightbulb" style="font-size: 4rem; margin-bottom: 1.5rem; position: relative; z-index: 1;"></i>
+                    <h4 style="position: relative; z-index: 1; color: white;">Democratizing Intelligence</h4>
+                    <p class="m-0 opacity-80" style="position: relative; z-index: 1; color: rgba(255,255,255,0.9);">The future of career growth is data-driven.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="container py-5">
+        <div class="card p-5 border-0 text-center" style="background: var(--primary-accent); border-radius: 24px; color: white; box-shadow: 0 16px 48px rgba(0, 102, 255, 0.2);">
+            <h2 class="mb-3" style="color: white;">Ready to redefine your career?</h2>
+            <p class="mb-4" style="color: rgba(255,255,255,0.9);">Start your AI-powered skill analysis today in just 30 seconds.</p>
+            <div>
+                <a href="/login" class="btn btn-light btn-lg px-5 py-3 fw-bold" style="color: var(--primary-accent); border-radius: 12px;">Get Started Free</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}

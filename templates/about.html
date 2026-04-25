@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}About - AI Skill Analyzer{% endblock %}
+
+{% block content %}
+<div style="padding: 3rem 0; animation: fadeInUp 0.6s ease-out;">
+    <div class="text-center mb-5">
+        <div class="section-label">About Us</div>
+        <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--text-primary);">About the Analyzer</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+            A data-driven toolkit for mapping your technical skills against core industry requirements.
+        </p>
+    </div>
+
+    <!-- MISSION SECTION -->
+    <div class="card mb-5">
+        <div class="card-body" style="padding: 3rem;">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <h2 style="margin-bottom: 1.5rem; color: var(--text-primary);">Our Mission</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text-secondary);">
+                        We provide clear, actionable insights for your professional development. 
+                        Our platform analyzes your technical skillset against industry-leading job role profiles, 
+                        calculates your readiness score, and provides direct links to high-quality learning 
+                        resources to help you bridge your skill gaps and advance your career.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <div style="width: 32px; height: 32px; background: var(--primary-accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">1</div>
+                            <div>
+                                <h5 style="margin: 0; color: var(--text-primary);">Skill Analysis</h5>
+                                <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">Analyze your technical profile against professional job requirements.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <div style="width: 32px; height: 32px; background: var(--primary-accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">2</div>
+                            <div>
+                                <h5 style="margin: 0; color: var(--text-primary);">Gap Identification</h5>
+                                <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">Get insights on exactly which skills and technologies you need to learn.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <div style="width: 32px; height: 32px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3</div>
+                            <div>
+                                <h5 style="margin: 0; color: var(--text-primary);">Learning Roadmap</h5>
+                                <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">Access curated, high-quality resources to bridge your skill gaps effectively.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div style="background: var(--primary-accent); border-radius: 20px; padding: 2rem; color: white; position: relative; overflow: hidden; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center;">
+                        <div style="position: relative; z-index: 2;">
+                            <i class="fas fa-list-check" style="font-size: 4rem; opacity: 0.9; margin-bottom: 1rem;"></i>
+                            <h4 style="color: white; margin: 0;">Practical Technical Mapping</h4>
+                        </div>
+                        <div style="position: absolute; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; top: -50px; right: -50px;"></div>
+                        <div style="position: absolute; width: 150px; height: 150px; background: rgba(255,255,255,0.06); border-radius: 50%; bottom: -30px; left: -30px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center py-5">
+        <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">Ready to find your path?</h3>
+        <a href="/" class="btn btn-primary btn-lg px-5">Analyze My Skills Now</a>
+    </div>
+</div>
+{% endblock %}

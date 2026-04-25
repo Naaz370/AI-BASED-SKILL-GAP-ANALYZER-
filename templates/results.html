@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - {{ job_role }}{% endblock %}{# end of title block #}
+
+{% block content %}
+<div class="py-4 fade-in-up">
+    <!-- ===== PREMIUM RESULTS HEADER ===== -->
+    <div style="background: var(--primary-accent); padding: 3rem; border-radius: 24px; border: none; margin-bottom: 2.5rem; position: relative; overflow: hidden; box-shadow: 0 16px 48px rgba(0, 102, 255, 0.2);">
+        <div style="position: absolute; width: 300px; height: 300px; background: rgba(255,255,255,0.06); border-radius: 50%; top: -100px; right: -60px;"></div>
+        <div style="position: absolute; width: 200px; height: 200px; background: rgba(255,255,255,0.04); border-radius: 50%; bottom: -80px; left: -40px;"></div>
+        <div style="position: relative; z-index: 1;">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div style="color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem;">
+                        <i class="fas fa-microchip me-2"></i> Professional Skill Diagnostics
+                    </div>
+                    <h1 style="margin: 0; font-size: 3.2rem; font-weight: 800; color: white; letter-spacing: -1px;">{{ job_role }}</h1>
+                    <p style="margin: 1rem 0 0; font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 600px;">
+                        Comprehensive analysis of your technical profile against current 2026 industry benchmarks.
+                    </p>
+                </div>
+                
+                <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                    <!-- CIRCULAR SCORE GAUGE -->
+                    <div style="display: inline-block; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <div style="font-size: 3.5rem; font-weight: 900; line-height: 1; color: white;">{{ match_percentage|int }}%</div>
+                        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.7); margin-top: 0.5rem;">COMPATIBILITY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ===== KEY METRICS ===== -->
+    <div class="row g-4 mb-4">
+        <!-- Salary Card -->
+        <div class="col-12 col-md-4 stagger-item fade-in-up" style="animation-delay: 0.1s;">
+            <div class="card" style="min-height: 180px; display: flex; flex-direction: column;">
+                <div class="card-body" style="padding: 1rem; display: flex; flex-direction: column; justify-content: center; flex: 1;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="font-size: 2.5rem; background: rgba(255, 152, 0, 0.1); width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--warning); flex-shrink: 0;">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div>
+                            <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem;">Average Salary</small>
+                            <div style="font-size: 1.3rem; font-weight: 900; color: var(--text-primary); margin-top: 0.2rem;">{{ salary_range }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demand Card -->
+        <div class="col-12 col-md-4 stagger-item fade-in-up" style="animation-delay: 0.2s;">
+            <div class="card" style="min-height: 180px; display: flex; flex-direction: column;">
+                <div class="card-body" style="padding: 1rem; display: flex; flex-direction: column; justify-content: center; flex: 1;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="font-size: 2.5rem; background: rgba(0, 200, 83, 0.1); width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--success); flex-shrink: 0;">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem;">Market Demand</small>
+                            <div style="font-size: 1.3rem; font-weight: 900; color: var(--text-primary); margin-top: 0.2rem;">{{ demand_level }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growth Card -->
+        <div class="col-12 col-md-4 stagger-item fade-in-up" style="animation-delay: 0.3s;">
+            <div class="card" style="min-height: 180px; display: flex; flex-direction: column;">
+                <div class="card-body" style="padding: 1rem; display: flex; flex-direction: column; justify-content: center; flex: 1;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="font-size: 2.5rem; background: rgba(0, 102, 255, 0.1); width: 70px; height: 70px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-accent); flex-shrink: 0;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem;">Job Growth</small>
+                            <div style="font-size: 1.3rem; font-weight: 900; color: var(--success); margin-top: 0.2rem;">
+                                {% if demand_level == 'CRITICAL' %}35%+ YoY
+                                {% elif demand_level == 'Very High' %}25%+ YoY
+                                {% elif demand_level == 'High' %}15%+ YoY
+                                {% else %}10%+ YoY{% endif %}
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.3rem; display: block;">
+                                {% if demand_level == 'CRITICAL' %}Explosive demand, few skilled professionals
+                                {% elif demand_level == 'Very High' %}Strong market, high hiring activity
+                                {% else %}Steady growth, good opportunities{% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== SKILLS ANALYSIS ===== -->
+    <div class="card mb-5 stagger-item fade-in-up" style="animation-delay: 0.4s;">
+        <div class="card-body" style="padding: 0;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+                <!-- Skills You Have -->
+                <div style="padding: 1.5rem; border-right: 1px solid var(--border);">
+                    <div style="background: var(--success); padding: 1rem; border-radius: 10px; margin-bottom: 1.2rem; color: white;">
+                        <h6 class="mb-0" style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem;">
+                            <i class="fas fa-check-circle"></i> Skills You Have
+                            <span style="background: rgba(255,255,255,0.3); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">{{ matched_skills|length }}</span>
+                        </h6>
+                    </div>
+                    
+                    {% if matched_skills_categorized %}
+                        <!-- CATEGORIZED VIEW -->
+                        {% for level in ['beginner', 'intermediate', 'advanced'] %}
+                            {% if matched_skills_categorized[level] %}
+                                <div style="margin-bottom: 1.2rem;">
+                                    <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.6rem; letter-spacing: 0.5px;">
+                                        {% if level == 'beginner' %}
+                                            <i class="fas fa-star" style="color: #FF6B35;"></i> Beginner Skills
+                                        {% elif level == 'intermediate' %}
+                                            <i class="fas fa-star" style="color: #FFA500;"></i> Intermediate Skills
+                                        {% else %}
+                                            <i class="fas fa-star" style="color: #00C853;"></i> Advanced Skills
+                                        {% endif %}
+                                    </div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                                        {% for skill in matched_skills_categorized[level] %}
+                                            <span style="background: rgba(0, 200, 83, 0.08); color: #059669; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(0, 200, 83, 0.2); border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                                <i class="fas fa-check" style="font-size: 0.75rem;"></i> {{ skill }}
+                                            </span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% elif matched_skills %}
+                        <!-- FLAT FALLBACK VIEW -->
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                            {% for skill in matched_skills %}
+                                <span style="background: rgba(0, 200, 83, 0.08); color: #059669; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(0, 200, 83, 0.2); border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                    <i class="fas fa-check" style="font-size: 0.75rem;"></i> {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-center py-2" style="font-size: 0.9rem; color: var(--text-secondary);">No matching skills yet</p>
+                    {% endif %}
+                </div>
+
+                <!-- Skills to Master -->
+                <div style="padding: 1.5rem;">
+                    <div style="background: var(--warning); padding: 1rem; border-radius: 10px; margin-bottom: 1.2rem; color: white;">
+                        <h6 class="mb-0" style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem;">
+                            <i class="fas fa-bolt"></i> Skills to Master
+                            <span style="background: rgba(255,255,255,0.3); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">{{ missing_skills|length }}</span>
+                        </h6>
+                    </div>
+                    
+                    {% if missing_skills_categorized %}
+                        <!-- CATEGORIZED VIEW -->
+                        {% for level in ['beginner', 'intermediate', 'advanced'] %}
+                            {% if missing_skills_categorized[level] %}
+                                <div style="margin-bottom: 1.2rem;">
+                                    <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.6rem; letter-spacing: 0.5px;">
+                                        {% if level == 'beginner' %}
+                                            <i class="fas fa-star" style="color: #FF6B35;"></i> Beginner Track
+                                        {% elif level == 'intermediate' %}
+                                            <i class="fas fa-star" style="color: #FFA500;"></i> Intermediate Track
+                                        {% else %}
+                                            <i class="fas fa-star" style="color: #00C853;"></i> Advanced Track
+                                        {% endif %}
+                                    </div>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                                        {% for skill in missing_skills_categorized[level] %}
+                                            <span style="background: rgba(255, 152, 0, 0.08); color: #d97706; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255, 152, 0, 0.2); border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                                <i class="fas fa-star" style="font-size: 0.7rem;"></i> {{ skill }}
+                                            </span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% elif missing_skills %}
+                        <!-- FLAT FALLBACK VIEW -->
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                            {% for skill in missing_skills %}
+                                <span style="background: rgba(255, 152, 0, 0.08); color: #d97706; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255, 152, 0, 0.2); border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                    <i class="fas fa-star" style="font-size: 0.7rem;"></i> {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-center py-2" style="font-size: 0.9rem; color: var(--text-secondary);">You have all key skills! 🎉</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== RECOMMENDED COURSES ===== -->
+    <div class="card mb-5 stagger-item fade-in-up" style="animation-delay: 0.6s;">
+        <div class="card-header" style="background: var(--primary-accent); border: none; padding: 1.5rem;">
+            <h5 class="mb-0" style="color: white; font-weight: 700;">
+                <i class="fas fa-book me-2"></i> Recommended Learning Resources
+            </h5>
+        </div>
+        <div class="card-body p-3">
+            {% if courses %}
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                {% for course in courses %}
+                <div class="col">
+                    <div class="course-card h-100" style="background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                        <div class="card-body p-3">
+                            <h6 style="color: var(--text-primary); font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-play-circle" style="color: #FF0000;"></i> {{ course.skill }}
+                            </h6>
+                            <div class="d-grid gap-2">
+                                <a href="{{ course.yt_master }}" target="_blank" class="btn" style="background: rgba(255, 0, 0, 0.06); color: #dc2626; border: 1px solid rgba(255, 0, 0, 0.15); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.8rem; font-weight: 700;">
+                                    <i class="fab fa-youtube me-2"></i> Masterclass
+                                </a>
+                                <a href="{{ course.free_alt }}" target="_blank" class="btn" style="background: rgba(0, 102, 255, 0.06); color: var(--primary-accent); border: 1px solid rgba(0, 102, 255, 0.15); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.8rem; font-weight: 700;">
+                                    <i class="fas fa-graduation-cap me-2"></i> Free Alt
+                                </a>
+                                <a href="{{ course.paid }}" target="_blank" class="btn" style="background: rgba(0, 102, 255, 0.06); color: #0050CC; border: 1px solid rgba(0, 102, 255, 0.15); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.8rem; font-weight: 700;">
+                                    <i class="fas fa-crown me-2"></i> Premium Certification
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 2rem;">
+                <p style="color: var(--text-secondary);">No courses needed! You match all requirements. 🎉</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ===== LEARNING ROADMAP ===== -->
+    <div class="card mb-5 stagger-item fade-in-up" style="animation-delay: 0.65s;">
+        <div class="card-header" style="background: linear-gradient(135deg, #F44336 0%, #FF9800 100%); border: none;">
+            <h5 class="mb-0" style="color: white;">
+                <i class="fas fa-map me-2"></i> Your Learning Roadmap
+            </h5>
+        </div>
+        <div class="card-body">
+            <div style="position: relative; padding: 1rem 0;">
+                {% if missing_skills %}
+                    <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        {% for skill in missing_skills %}
+                            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                                <!-- Step Number -->
+                                <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--primary-accent); color: white; border-radius: 50%; font-weight: 900; font-size: 1rem; flex-shrink: 0; margin-top: 0.2rem;">
+                                    {{ loop.index }}
+                                </div>
+                                
+                                <!-- Skill Info -->
+                                <div style="flex: 1;">
+                                    <h6 style="margin: 0 0 0.3rem 0; color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">{{ skill }}</h6>
+                                    <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.8rem;">{{ skill_descriptions.get(skill.lower(), 'Learn this skill to advance your career in ' + job_role) }}</p>
+                                    
+                                    <!-- Progress estimation -->
+                                    <div class="roadmap-tags">
+                                        <span class="time-badge" style="background: rgba(0, 200, 83, 0.08); color: #059669; padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600;">⏱️ 2-4 weeks</span>
+                                        <span class="level-badge" style="background: rgba(0, 102, 255, 0.08); color: var(--primary-accent); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600;">
+                                            {%- if loop.index <= 2 -%}
+                                                Beginner
+                                            {%- elif loop.index <= 5 -%}
+                                                Intermediate  
+                                            {%- else -%}
+                                                Advanced
+                                            {%- endif -%}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Connector Line -->
+                            {% if not loop.last %}
+                                <div style="margin-left: 18px; height: 12px; width: 2px; background: linear-gradient(to bottom, rgba(0, 102, 255, 0.3), rgba(0, 102, 255, 0.1)); flex-shrink: 0;"></div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Complete -->
+                    <div style="display: flex; gap: 1rem; align-items: flex-start; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--success); color: white; border-radius: 50%; font-weight: 900; font-size: 1.1rem; flex-shrink: 0; margin-top: 0.2rem;">
+                            ✓
+                        </div>
+                        <div style="flex: 1;">
+                            <h6 style="margin: 0 0 0.3rem 0; color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Apply & Get the Job!</h6>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.8rem;">Start applying to companies once you've completed these skills. Good luck! 🚀</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">✨</div>
+                        <h6 style="color: var(--text-primary); font-weight: 700;">All Set!</h6>
+                        <p style="color: var(--text-secondary);">You have all the skills needed for {{ job_role }}. Time to apply! 🎯</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- PREMIUM CTA SECTION -->
+    <div class="card p-5 border-0 text-center mb-5" style="background: var(--primary-accent); border-radius: 24px; color: white; box-shadow: 0 16px 48px rgba(0, 102, 255, 0.2);">
+        <h2 class="mb-3" style="font-weight: 800; font-size: 2.2rem; color: white;">
+            Accelerate Your Professional Growth
+        </h2>
+        <p class="mb-4" style="font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 700px; margin: 0 auto 2.5rem;">
+            Your skill roadmap is ready. Bridge your gaps with elite courses or explore your personalized dashboard to track every milestone.
+        </p>
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+            <a href="/" class="btn btn-light px-5 py-3" style="color: var(--primary-accent); font-weight: 700;">
+                <i class="fas fa-redo me-2"></i> New Analysis
+            </a>
+            
+            {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn px-5 py-3 fw-bold" style="border: 2px solid white; color: white; background: transparent;">
+                    <i class="fas fa-th-large me-2"></i> Professional Dashboard
+                </a>
+            {% else %}
+                <a href="/login?next={{ request.path }}" class="btn px-5 py-3 fw-bold" style="border: 2px solid white; color: white; background: transparent;">
+                    <i class="fas fa-lock me-2"></i> Login to Track & Save
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== COURSE CARDS ===== */
+    .course-card {
+        background: var(--card-bg);
+    }
+    
+    .course-card h4, 
+    .course-skill-name {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .course-card small {
+        font-size: 10px !important;
+        color: var(--text-tertiary) !important;
+    }
+
+    .course-card .btn,
+    .course-card a {
+        padding: 7px 14px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        border-radius: 20px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: fit-content !important;
+        min-height: unset !important;
+        height: auto !important;
+    }
+    
+    .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(0, 102, 255, 0.2);
+    }
+    
+    .company-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(0, 102, 255, 0.2) !important;
+    }
+
+    /* ===== ROADMAP FIXES ===== */
+    .roadmap-tag, .skill-tag, .badge, 
+    .level-badge, .time-badge,
+    span[class*="badge"], span[class*="tag"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .roadmap-tags, .tags-container,
+    .badge-container, .skill-badges {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        align-items: center !important;
+        overflow: visible !important;
+        width: 100% !important;
+    }
+
+    .roadmap-item, .roadmap-step,
+    .learning-step, .path-item {
+        overflow: visible !important;
+        width: 100% !important;
+    }
+
+    .roadmap-container, .learning-path,
+    .roadmap-list {
+        overflow: visible !important;
+        width: 100% !important;
+        padding-right: 16px !important;
+    }
+
+    @media (max-width: 768px) {
+        .card-body > div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+
+<script>
+    // Courses are now rendered server-side directly in the template
+</script>
+
+{# end of content block #}
+{% endblock %}

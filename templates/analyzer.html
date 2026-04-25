@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Analyzer - AI Skill Gap Analysis{% endblock %}
+
+{% block content %}
+<style>
+    .analyzer-container {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .analyzer-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .analyzer-header .section-label {
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .analyzer-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+    }
+
+    .analyzer-header p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 0 auto 2rem;
+    }
+
+    .analyzer-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        padding: 3rem;
+    }
+
+    .analyzer-form-group {
+        margin-bottom: 2rem;
+    }
+
+    .analyzer-form-group label {
+        display: block;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .analyzer-form-group small {
+        display: block;
+        color: var(--text-tertiary);
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .analyzer-form-group select,
+    .analyzer-form-group textarea {
+        width: 100%;
+        padding: 1rem 1.3rem;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+        background: #FAFBFC;
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .analyzer-form-group select:focus,
+    .analyzer-form-group textarea:focus {
+        outline: none;
+        background: #FFFFFF;
+        border-color: var(--primary-accent);
+        box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+    }
+
+    .analyzer-form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: var(--primary-accent);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 102, 255, 0.2);
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+        font-family: 'Inter', sans-serif;
+        letter-spacing: -0.2px;
+        margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 102, 255, 0.25);
+        background: var(--accent-hover);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+        .analyzer-card {
+            padding: 2rem;
+        }
+
+        .analyzer-header h1 {
+            font-size: 1.8rem;
+        }
+    }
+</style>
+
+    <div class="analyzer-container">
+        <!-- Header -->
+        <div class="analyzer-header">
+            <div class="section-label">
+                <i class="fas fa-sparkles"></i> Skill Analysis
+            </div>
+            <h1>Core Analyzer</h1>
+            <p>Analyze your technical skills against industry job roles and identify exactly what you need to learn to reach your career goals.</p>
+        </div>
+
+        <!-- Analyzer Form Card -->
+        <div class="analyzer-card fade-in-up">
+            <form action="/analyze" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="analyzer-form-group">
+                    <label for="job_role">Target Job Role</label>
+                    <select name="job_role" id="job_role" required>
+                        <option value="" disabled selected>Select a job role</option>
+                        {% for role in job_roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                        {% endfor %}
+                    </select>
+                    <small>Choose the role you're targeting for skill analysis</small>
+                </div>
+
+                <div class="analyzer-form-group">
+                    <label for="user_skills">Your Technical Skills</label>
+                    <textarea name="user_skills" id="user_skills" placeholder="e.g. Python, SQL, React, Docker, AWS, Git, JavaScript..." required></textarea>
+                    <small>List all your technical skills. Separate each skill with a comma.</small>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-bolt me-2"></i> RUN INSTANT ANALYSIS
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

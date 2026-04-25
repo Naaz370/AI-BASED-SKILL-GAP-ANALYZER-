@@ -1,0 +1,89 @@
+# ========== PYTHON ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ========== FLASK ==========
+instance/
+.webassets-cache
+*.pyc
+
+# ========== DATABASE ==========
+*.db
+database.db
+*.sqlite
+*.sqlite3
+
+# ========== ENVIRONMENT ==========
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# ========== IDE / EDITOR ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# ========== OS FILES ==========
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ========== TESTING ==========
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ========== TEMPORARY FILES ==========
+*.tmp
+*.bak
+*.log
+.cache/
+.temp/
+
+# ========== NODE MODULES (if needed) ==========
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========== DEPLOYMENT ==========
+.heroku/
+.render/
+Procfile.local

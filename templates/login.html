@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Login - AI Skill Analyzer{% endblock %}{# end of title block #}
+
+{% block content %}
+<div class="row g-4 py-5" style="min-height: 60vh; display: flex; align-items: center;">
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4 fade-in-up">
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 2rem; animation: fadeInDown 0.6s ease-out;">
+            <div style="font-size: 3.5rem; color: var(--primary-accent); margin-bottom: 1rem;">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--text-primary); font-weight: 700;">AI Skill Analyzer</h1>
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text-primary);">Welcome Back</h2>
+            <p style="color: var(--text-secondary);">Access your analyses and insights</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="card" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
+            <div class="card-body p-5">
+                <form method="POST" action="/login">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <!-- Username Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="username" style="color: var(--text-primary);">
+                            <i class="fas fa-user me-1" style="color: var(--primary-accent);"></i> Username
+                        </label>
+                        <div style="position: relative;">
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="username" 
+                                name="username"
+                                placeholder="Enter your username"
+                                required 
+                                autofocus>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="password" style="color: var(--text-primary);">
+                            <i class="fas fa-lock me-1" style="color: var(--warning);"></i> Password
+                        </label>
+                        <div style="position: relative;">
+                            <input 
+                                type="password" 
+                                class="form-control" 
+                                id="password" 
+                                name="password"
+                                placeholder="Enter your password"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-check mb-3" style="margin-top: 1.5rem;">
+                        <input class="form-check-input" type="checkbox" id="remember" name="remember" style="width: 1.25rem; height: 1.25rem; cursor: pointer; accent-color: var(--primary-accent);">
+                        <label class="form-check-label" for="remember" style="margin-left: 0.5rem; cursor: pointer; color: var(--text-secondary); font-weight: 500;">
+                            Keep me logged in
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn btn-primary w-100" style="padding: 0.95rem; font-size: 1rem; margin-top: 1rem;">
+                        <i class="fas fa-sign-in-alt me-2"></i> Login to Account
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin: 1.5rem 0;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="flex: 1; height: 1px; background: var(--border);"></div>
+                        <span style="color: var(--text-tertiary); font-size: 0.85rem; font-weight: 600;">Or</span>
+                        <div style="flex: 1; height: 1px; background: var(--border);"></div>
+                    </div>
+                </div>
+
+                <!-- Sign Up Link -->
+                <p style="text-align: center; margin-bottom: 0;">
+                    <span style="color: var(--text-secondary);">Don't have an account?  </span>
+                    <a href="/register" style="color: var(--primary-accent); font-weight: 700; text-decoration: none;">
+                        Create one now <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </p>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="/" style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Analyzer
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div style="text-align: center; margin-top: 2rem; animation: fadeInUp 0.6s ease-out 0.2s both;">
+            <p style="color: var(--text-tertiary); font-size: 0.9rem;">
+                <i class="fas fa-shield-alt me-1"></i> Your account is secure and protected
+            </p>
+        </div>
+    </div>
+</div>
+{# end of content block #}
+{% endblock %}

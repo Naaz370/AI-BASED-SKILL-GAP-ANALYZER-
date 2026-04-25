@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block title %}Executive Dashboard - Skills Analytics{% endblock %}{# end of title block #}
+
+{% block content %}
+<div class="py-4" style="animation: fadeInUp 0.6s ease-out;">
+    <!-- Welcome Banner -->
+    <div style="background: var(--primary-accent); padding: 2rem; border-radius: 16px; margin-bottom: 2.5rem; color: white; position: relative; overflow: hidden;">
+        <div style="position: absolute; width: 200px; height: 200px; background: rgba(255,255,255,0.08); border-radius: 50%; top: -60px; right: -40px;"></div>
+        <div style="position: absolute; width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%; bottom: -30px; right: 100px;"></div>
+        <h1 style="margin: 0 0 0.5rem 0; font-size: 2rem; color: white; position: relative; z-index: 1;">
+            Executive Dashboard
+        </h1>
+        <p style="margin: 0; font-size: 1.1rem; opacity: 0.95; position: relative; z-index: 1; color: rgba(255,255,255,0.9);">High-density skill profiling and career readiness insights</p>
+    </div>
+    
+    {% if analyses %}
+        <!-- Metrics Row with Radial Gauge -->
+        <div class="row g-4" style="margin-bottom: 2.5rem;">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;">
+                        <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;">ANALYSES RUN</small>
+                        <div style="font-size: 2.5rem; color: var(--primary-accent); margin-top: 1rem; font-weight: 800;">
+                            {{ analyses|length }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;">
+                        <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;">UNIQUE ROLES</small>
+                        <div style="font-size: 2.5rem; color: var(--primary-accent); margin-top: 1rem; font-weight: 800;">
+                            {% set roles = analyses|map(attribute='job_role')|unique|list %}
+                            {{ roles|length }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;">
+                        <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem; margin-bottom: 1rem;">BEST READINESS</small>
+                        <!-- Radial Gauge -->
+                        <div style="width: 120px; height: 120px; background: var(--primary-accent); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 8px 32px rgba(0, 102, 255, 0.25); border: 3px solid rgba(255,255,255,0.2);">
+                            <div style="font-size: 2.2rem; font-weight: 900;">{{ "%.0f"|format(analyses|map(attribute='match_percentage')|max) if analyses else '0' }}%</div>
+                            <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">MATCH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content: Recommendations -->
+        <div class="row g-4" style="margin-bottom: 2.5rem;">
+            <!-- Recommendations Panel (Full Width) -->
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header" style="border-bottom: 1px solid var(--border); padding: 1.5rem; background: var(--primary-accent);">
+                        <h5 style="margin: 0; color: white; font-weight: 700;">
+                            <i class="fas fa-lightbulb" style="margin-right: 0.5rem;"></i>
+                            Next Steps & Recommendations
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if analyses %}
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+                            <p style="margin: 0 0 0.75rem 0; color: var(--text-tertiary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">TOP PRIORITY ROLE</p>
+                            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-weight: 700;">{{ analyses[0].job_role }}</h4>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="flex: 1; height: 6px; background: var(--secondary-bg); border-radius: 3px; overflow: hidden;">
+                                    <div class="progress-bar" data-width="{{ analyses[0].match_percentage }}" style="height: 100%; background: var(--primary-accent); border-radius: 3px;"></div>
+                                </div>
+                                <span style="color: var(--primary-accent); font-weight: 700; font-size: 0.9rem; min-width: 45px;">{{ "%.0f"|format(analyses[0].match_percentage) }}%</span>
+                            </div>
+                        </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <p style="margin: 0 0 0.75rem 0; color: var(--text-tertiary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">ACTION ITEMS</p>
+                                    <ul style="margin: 0; padding-left: 1.25rem; list-style: none;">
+                                        <li style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 0.95rem;">
+                                            <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i>
+                                            View your analysis details
+                                        </li>
+                                        <li style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 0.95rem;">
+                                            <i class="fas fa-book" style="color: var(--primary-accent); margin-right: 0.5rem;"></i>
+                                            Explore recommended courses
+                                        </li>
+                                        <li style="color: var(--text-primary); font-size: 0.95rem;">
+                                            <i class="fas fa-chart-line" style="color: var(--warning); margin-right: 0.5rem;"></i>
+                                            Track your progress over time
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <a href="/view-analysis/{{ analyses[0].id }}" class="btn btn-primary" style="display: block; text-align: center;">
+                                    View Detailed Analysis →
+                                </a>
+                            </div>
+                        {% else %}
+                            <div style="text-align: center; padding: 2rem 1rem;">
+                                <i class="fas fa-rocket" style="font-size: 3rem; color: var(--primary-accent); margin-bottom: 1rem; opacity: 0.5;"></i>
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem;">No analyses yet</p>
+                                <a href="/" class="btn btn-primary">
+                                    Create Your First Analysis
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Analyses Grid -->
+        <div>
+            <h5 style="margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700; font-size: 1.3rem;">
+                <i class="fas fa-th-large" style="margin-right: 0.5rem; color: var(--primary-accent);"></i>
+                All Analyses ({{ analyses|length }})
+            </h5>
+            {% if analyses %}
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                    {% for analysis in analyses %}
+                        <div class="card analysis-card-grid" style="cursor: pointer; border: 2px solid var(--border); position: relative; overflow: hidden; transition: all 0.3s ease;">
+                            <!-- Score Indicator -->
+                            <div style="position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle at top right, var(--primary-accent), transparent); opacity: 0.1; border-radius: 50%;"></div>
+                            
+                            <div class="card-body" style="position: relative; z-index: 1;">
+                                <!-- Role Title -->
+                                <h6 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-weight: 800; font-size: 1.1rem;">
+                                    {{ analysis.job_role }}
+                                </h6>
+                                
+                                <!-- Date -->
+                                <div style="font-size: 0.8rem; color: var(--text-tertiary); margin-bottom: 1rem;">
+                                    <i class="fas fa-calendar-alt" style="margin-right: 0.3rem;"></i>
+                                    {{ analysis.created_at.strftime('%b %d, %Y') }}
+                                </div>
+                                
+                                <!-- Match Score Circle -->
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                                    <div>
+                                        <small style="color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; font-size: 0.7rem;">Match Score</small>
+                                    </div>
+                                    <div style="width: 60px; height: 60px; background: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);">
+                                        {{ "%.0f"|format(analysis.match_percentage) }}%
+                                    </div>
+                                </div>
+                                
+                                <!-- Progress Bar -->
+                                <div style="height: 4px; background: var(--secondary-bg); border-radius: 2px; overflow: hidden; margin-bottom: 1rem;">
+                                    <div class="progress-bar-grid" data-width="{{ analysis.match_percentage }}" style="height: 100%; background: linear-gradient(90deg, var(--primary-accent), #00D4FF); border-radius: 2px; transition: width 0.3s ease;"></div>
+                                </div>
+                                
+                                <!-- View Button -->
+                                <a href="/view-analysis/{{ analysis.id }}" class="btn btn-primary btn-sm" style="width: 100%; display: block; text-align: center; background: var(--primary-accent); border: none; padding: 0.6rem; border-radius: 8px; text-decoration: none; color: white; font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease;">
+                                    <i class="fas fa-arrow-right" style="margin-right: 0.4rem;"></i>
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 3rem 1rem;">
+                    <i class="fas fa-inbox" style="font-size: 3rem; color: var(--primary-accent); margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 1.5rem;">No analyses yet</p>
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-plus" style="margin-right: 0.5rem;"></i>
+                        Create Your First Analysis
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <!-- Empty State -->
+        <div class="card" style="border: 2px dashed rgba(0, 102, 255, 0.2); background: rgba(0, 102, 255, 0.02);">
+            <div class="card-body text-center py-5">
+                <div style="font-size: 4rem; color: var(--primary-accent); margin-bottom: 1.5rem; opacity: 0.6;">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4 style="color: var(--text-primary); margin-bottom: 0.8rem; font-weight: 700;">No Analyses Yet</h4>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    Start by creating your first skill analysis to unlock personalized insights and career recommendations.
+                </p>
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-rocket me-2"></i> Create Your First Analysis
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Floating Action Button -->
+<a href="/" class="fab-btn" style="position: fixed; bottom: 2rem; right: 2rem; width: 60px; height: 60px; background: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; box-shadow: 0 8px 24px rgba(0, 102, 255, 0.3); text-decoration: none; transition: all 0.3s ease; z-index: 1000;">
+    <i class="fas fa-plus"></i>
+</a>
+
+<!-- stylelint-disable -->
+<style>
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 102, 255, 0.04);
+}
+
+.score-badge {
+    border: 1px solid;
+}
+
+.analysis-card {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.analysis-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 102, 255, 0.15) !important;
+}
+
+.analysis-card-grid {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.analysis-card-grid:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 12px 32px rgba(0, 102, 255, 0.2) !important;
+    border-color: var(--primary-accent) !important;
+}
+
+.fab-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(0, 102, 255, 0.4) !important;
+}
+
+.progress-bar-grid {
+    width: 0%;
+    transition: width 0.5s ease;
+}
+</style>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Data initialization -->
+<script>
+    window.analysisData = {
+        hasAnalyses: {{ 'true' if analyses else 'false' }},
+        count: {{ analyses|length if analyses else 0 }}
+    };
+</script>
+
+<script>
+    // eslint-disable
+    function getScoreColor(score) {
+        if (score >= 80) return '#00C853';
+        if (score >= 60) return '#0066FF';
+        if (score >= 40) return '#FF9800';
+        return '#F44336';
+    }
+
+    function getScoreBgColor(score) {
+        if (score >= 80) return 'rgba(0, 200, 83, 0.1)';
+        if (score >= 60) return 'rgba(0, 102, 255, 0.1)';
+        if (score >= 40) return 'rgba(255, 152, 0, 0.1)';
+        return 'rgba(244, 67, 54, 0.1)';
+    }
+
+    function getScoreBorderColor(score) {
+        if (score >= 80) return 'rgba(0, 200, 83, 0.3)';
+        if (score >= 60) return 'rgba(0, 102, 255, 0.3)';
+        if (score >= 40) return 'rgba(255, 152, 0, 0.3)';
+        return 'rgba(244, 67, 54, 0.3)';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set progress bar widths from data attributes
+        document.querySelectorAll('.progress-bar').forEach(function(bar) {
+            const width = bar.getAttribute('data-width');
+            if (width) {
+                bar.style.width = width + '%';
+            }
+        });
+
+        // Set progress bar grid widths
+        document.querySelectorAll('.progress-bar-grid').forEach(function(bar) {
+            const width = bar.getAttribute('data-width');
+            if (width) {
+                bar.style.width = width + '%';
+            }
+        });
+
+        // Style sparklines
+        document.querySelectorAll('.sparkline').forEach(function(svg) {
+            const score = parseFloat(svg.getAttribute('data-score'));
+            const color = getScoreColor(score);
+            
+            const polyline = svg.querySelector('polyline');
+            if (polyline) {
+                polyline.setAttribute('stroke', color);
+                polyline.setAttribute('points', '5,10 15,8 25,9 35,11 45,5 55,7');
+            }
+            
+            const circle = svg.querySelector('circle');
+            if (circle) {
+                circle.setAttribute('cx', '55');
+                circle.setAttribute('cy', '7');
+                circle.setAttribute('fill', color);
+            }
+        });
+
+        // Style score badges
+        document.querySelectorAll('.score-badge').forEach(function(badge) {
+            const score = parseFloat(badge.getAttribute('data-score'));
+            const color = getScoreColor(score);
+            const bgColor = getScoreBgColor(score);
+            const borderColor = getScoreBorderColor(score);
+            
+            badge.style.color = color;
+            badge.style.backgroundColor = bgColor;
+            badge.style.borderColor = borderColor;
+        });
+
+        // Style analysis cards
+        document.querySelectorAll('.analysis-card').forEach(function(card) {
+            const score = parseFloat(card.getAttribute('data-score'));
+            const color = getScoreColor(score);
+            card.style.borderLeft = '5px solid ' + color;
+        });
+    });
+    // eslint-enable
+</script>
+
+{# end of content block #}
+{% endblock %}

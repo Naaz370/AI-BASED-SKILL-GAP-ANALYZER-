@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Your Profile - Settings & Preferences{% endblock %}{# end of title block #}
+
+{% block content %}
+<div class="py-4 fade-in-up">
+    <!-- Header -->
+    <div style="background: var(--primary-accent); padding: 2rem; border-radius: 16px; margin-bottom: 3rem; color: white; position: relative; overflow: hidden;">
+        <div style="position: absolute; width: 200px; height: 200px; background: rgba(255,255,255,0.08); border-radius: 50%; top: -60px; right: -40px;"></div>
+        <h1 style="margin: 0 0 0.5rem 0; font-size: 2rem; color: white; position: relative; z-index: 1;">
+            <i class="fas fa-user-circle me-2"></i> Your Profile
+        </h1>
+        <p style="margin: 0; font-size: 1.1rem; opacity: 0.95; position: relative; z-index: 1; color: rgba(255,255,255,0.9);">Manage your account settings and preferences</p>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Profile Info Card -->
+        <div class="col-lg-4 stagger-item fade-in-up">
+            <div class="card" style="min-height: 450px; display: flex; flex-direction: column;">
+                <div class="card-body text-center pt-4" style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
+                    <!-- Avatar Circle -->
+                    <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--primary-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2.5rem; font-weight: 800; box-shadow: 0 8px 24px rgba(0, 102, 255, 0.25);">
+                        {{ user.username[0]|upper }}
+                    </div>
+                    
+                    <!-- User Info -->
+                    <h3 style="margin-bottom: 0.3rem; font-weight: 800;">{{ user.username }}</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ user.email }}</p>
+                    
+                    <div style="padding: 1.5rem; background: rgba(0, 102, 255, 0.04); border-radius: 12px; border: 1px solid rgba(0, 102, 255, 0.1);">
+                        <small style="color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Member Since</small>
+                        <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-top: 0.5rem;">
+                            <i class="fas fa-calendar-alt me-1" style="color: var(--primary-accent);"></i>
+                            {{ user.created_at.strftime('%B %Y') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Info Card -->
+        <div class="col-lg-4 stagger-item fade-in-up" style="animation-delay: 0.2s;">
+            <div class="card" style="min-height: 450px; display: flex; flex-direction: column;">
+                <div class="card-header" style="background: var(--primary-accent);">
+                    <h5 class="mb-0" style="font-size: 1.1rem; color: white;">
+                        <i class="fas fa-info-circle me-2"></i> Account Information
+                    </h5>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+                    <div class="mb-3">
+                        <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;">Email Address</small>
+                        <p style="margin-top: 0.5rem; margin-bottom: 0; font-weight: 600; color: var(--text-primary);">
+                            <i class="fas fa-envelope me-2" style="color: var(--primary-accent);"></i> {{ user.email }}
+                        </p>
+                    </div>
+                    
+                    <hr style="opacity: 0.15; margin: 1rem 0;">
+                    
+                    <div class="mb-3">
+                        <small style="color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;">Username</small>
+                        <p style="margin-top: 0.5rem; margin-bottom: 0; font-weight: 600; color: var(--text-primary);">
+                            <i class="fas fa-user me-2" style="color: var(--primary-accent);"></i> {{ user.username }}
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem;">
+                        <a href="/dashboard" class="btn btn-outline-primary" style="font-size: 0.9rem;">
+                            <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                        </a>
+                        <a href="/logout" class="btn" style="background: var(--danger); color: white; border: none; font-size: 0.9rem;">
+                            <i class="fas fa-sign-out-alt me-1"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="col-lg-4">
+            <!-- Change Password Card -->
+            <div class="card stagger-item fade-in-up" style="animation-delay: 0.3s; min-height: 450px; display: flex; flex-direction: column;">
+                <div class="card-header" style="background: var(--primary-accent);">
+                    <h5 class="mb-0" style="font-size: 1.1rem; color: white;">
+                        <i class="fas fa-lock me-2"></i> Change Password
+                    </h5>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+                    <form method="POST" action="/change-password" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="currentPassword" style="font-size: 0.9rem; margin-bottom: 0.4rem;">
+                                <i class="fas fa-key me-1" style="color: var(--warning);"></i> Current Password
+                            </label>
+                            <input type="password" class="form-control" name="current_password" id="currentPassword" required style="font-size: 0.9rem;">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="newPassword" style="font-size: 0.9rem; margin-bottom: 0.4rem;">
+                                <i class="fas fa-lock-open me-1" style="color: var(--primary-accent);"></i> New Password
+                            </label>
+                            <input type="password" class="form-control" name="new_password" id="newPassword" required style="font-size: 0.9rem;">
+                            <small style="color: var(--text-tertiary); font-size: 0.7rem; display: block; margin-top: 0.3rem;">
+                                <i class="fas fa-info-circle me-1"></i> Min 8 chars: uppercase, lowercase, number & special character
+                            </small>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label class="form-label" for="confirmPassword" style="font-size: 0.9rem; margin-bottom: 0.4rem;">
+                                <i class="fas fa-check-circle me-1" style="color: var(--success);"></i> Confirm Password
+                            </label>
+                            <input type="password" class="form-control" name="confirm_password" id="confirmPassword" required style="font-size: 0.9rem;">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: auto;">
+                            <button type="submit" class="btn btn-primary" style="font-size: 0.9rem;">
+                                <i class="fas fa-save me-1"></i> Update
+                            </button>
+                            <a href="/profile" class="btn btn-outline-primary" style="font-size: 0.9rem;">
+                                <i class="fas fa-times me-1"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{# end of content block #}
+{% endblock %}
